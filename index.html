@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Builder</title>
+  <meta name="description" content="Fill in your details and download a clean, printable resume as PDF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">📄 Resume Builder</div>
+    <div class="actions">
+      <select id="template" title="Template">
+        <option value="classic">Classic</option>
+        <option value="modern">Modern</option>
+        <option value="minimal">Minimal</option>
+      </select>
+      <input type="color" id="accent" value="#2563eb" title="Accent colour">
+      <button class="btn ghost" id="sampleBtn">Fill sample</button>
+      <button class="btn ghost" id="resetBtn">Clear</button>
+      <button class="btn primary" id="downloadBtn">Download PDF</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ===== FORM ===== -->
+    <section class="editor no-print" id="editor">
+      <details open>
+        <summary>Personal details</summary>
+        <div class="grid">
+          <label>Full name<input data-field="name" placeholder="Rahul Sharma"></label>
+          <label>Job title<input data-field="title" placeholder="Software Developer"></label>
+          <label>Email<input data-field="email" type="email" placeholder="rahul@email.com"></label>
+          <label>Phone<input data-field="phone" placeholder="+91 98765 43210"></label>
+          <label>Location<input data-field="location" placeholder="Lucknow, India"></label>
+          <label>LinkedIn / Website<input data-field="link" placeholder="linkedin.com/in/rahul"></label>
+          <label>GitHub<input data-field="github" placeholder="github.com/rahul"></label>
+          <label>Photo<input type="file" id="photoInput" accept="image/*"></label>
+        </div>
+        <label>Professional summary<textarea data-field="summary" rows="4" placeholder="2–3 lines about who you are and what you're good at"></textarea></label>
+      </details>
+
+      <details open>
+        <summary>Education</summary>
+        <div class="list" data-list="education"></div>
+        <button class="btn add" data-add="education">+ Add education</button>
+      </details>
+
+      <details open>
+        <summary>Experience / Internships</summary>
+        <div class="list" data-list="experience"></div>
+        <button class="btn add" data-add="experience">+ Add experience</button>
+      </details>
+
+      <details open>
+        <summary>Projects</summary>
+        <div class="list" data-list="projects"></div>
+        <button class="btn add" data-add="projects">+ Add project</button>
+      </details>
+
+      <details open>
+        <summary>Skills &amp; more</summary>
+        <label>Skills <small>(comma separated)</small><input data-field="skills" placeholder="Java, Python, React, SQL"></label>
+        <label>Languages <small>(comma separated)</small><input data-field="languages" placeholder="English, Hindi"></label>
+        <label>Certifications <small>(one per line)</small><textarea data-field="certifications" rows="3"></textarea></label>
+        <label>Achievements <small>(one per line)</small><textarea data-field="achievements" rows="3"></textarea></label>
+      </details>
+      <p class="saved" id="saved">Saved automatically in this browser</p>
+    </section>
+
+    <!-- ===== PREVIEW ===== -->
+    <section class="preview-wrap">
+      <article class="resume classic" id="resume"></article>
+    </section>
+  </main>
+
+  <template id="tpl-education">
+    <div class="item">
+      <div class="grid">
+        <label>Degree / Class<input data-k="degree" placeholder="B.Tech, Computer Science"></label>
+        <label>College / School<input data-k="school" placeholder="ABC Institute of Technology"></label>
+        <label>Year<input data-k="year" placeholder="2022 – 2026"></label>
+        <label>CGPA / %<input data-k="score" placeholder="8.4 CGPA"></label>
+      </div>
+      <button class="btn remove" title="Remove">✕ Remove</button>
+    </div>
+  </template>
+
+  <template id="tpl-experience">
+    <div class="item">
+      <div class="grid">
+        <label>Role<input data-k="role" placeholder="Web Development Intern"></label>
+        <label>Company<input data-k="company" placeholder="XYZ Pvt Ltd"></label>
+        <label>Duration<input data-k="duration" placeholder="Jun 2025 – Aug 2025"></label>
+        <label>Location<input data-k="place" placeholder="Remote"></label>
+      </div>
+      <label>What you did <small>(one point per line)</small><textarea data-k="points" rows="3"></textarea></label>
+      <button class="btn remove" title="Remove">✕ Remove</button>
+    </div>
+  </template>
+
+  <template id="tpl-projects">
+    <div class="item">
+      <div class="grid">
+        <label>Project name<input data-k="pname" placeholder="Resume Builder"></label>
+        <label>Tech used<input data-k="tech" placeholder="HTML, CSS, JavaScript"></label>
+        <label>Link<input data-k="plink" placeholder="github.com/you/project"></label>
+      </div>
+      <label>Description <small>(one point per line)</small><textarea data-k="desc" rows="3"></textarea></label>
+      <button class="btn remove" title="Remove">✕ Remove</button>
+    </div>
+  </template>
+
+  <footer class="foot no-print">Made with HTML, CSS &amp; JavaScript · Your data never leaves your browser</footer>
+  <script src="script.js"></script>
+</body>
+</html>
